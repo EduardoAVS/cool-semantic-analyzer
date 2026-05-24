@@ -1,0 +1,35 @@
+bad.cl:10: Attribute x is multiply defined in class A.
+bad.cl:13: Attribute cannot be named self.
+bad.cl:16: Formal parameter a is multiply defined.
+bad.cl:21: Formal parameter cannot be named self.
+bad.cl:21: Formal parameter y cannot have type SELF_TYPE.
+bad.cl:26: Method bad_types has undefined return type AlsoMissing.
+bad.cl:26: Formal parameter p has undefined type MissingType.
+bad.cl:37: Attribute x is an attribute of an inherited class.
+bad.cl:40: Method needs_int does not match inherited signature.
+bad.cl:50: Class Main must define method main with no parameters.
+bad.cl:7: Initializer type String does not conform to attribute type Int.
+bad.cl:16: Inferred return type Bool of method dup_formal does not conform to declared return type Int.
+bad.cl:26: Inferred return type Int of method bad_types does not conform to declared return type AlsoMissing.
+bad.cl:45: Inferred return type String of method bad_return does not conform to declared return type Int.
+bad.cl:55: Undeclared identifier unknown_id.
+bad.cl:58: Cannot assign to self.
+bad.cl:59: Let initializer type String does not conform to declared type Int.
+bad.cl:62: Let variable missing has undefined type NoSuchClass.
+bad.cl:63: new used with undefined class Ghost.
+bad.cl:66: Dispatch to undefined method missing_method.
+bad.cl:67: Method needs_int called with wrong number of arguments.
+bad.cl:68: Argument 1 of method needs_int has type String but expected Int.
+bad.cl:68: Argument 2 of method needs_int has type Int but expected Bool.
+bad.cl:71: Static dispatch type cannot be SELF_TYPE.
+bad.cl:72: Expression type A does not conform to static dispatch type B.
+bad.cl:75: If condition must have type Bool.
+bad.cl:76: While condition must have type Bool.
+bad.cl:79: Arithmetic operand must have type Int.
+bad.cl:80: Comparison operand must have type Int.
+bad.cl:81: Illegal equality comparison with basic types.
+bad.cl:82: Not operand must have type Bool.
+bad.cl:83: Arithmetic complement operand must have type Int.
+bad.cl:88: Duplicate branch type A in case expression.
+bad.cl:89: Case branch variable cannot be named self.
+Compilation halted due to static semantic errors.

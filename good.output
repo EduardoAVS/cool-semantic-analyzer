@@ -1,0 +1,368 @@
+#3
+_program
+  #3
+  _class
+    Base
+    Object
+    "good.cl"
+    (
+    #5
+    _attr
+      a
+      Int
+      #5
+      _int
+        1
+      : Int
+    #7
+    _method
+      id
+      SELF_TYPE
+      #8
+      _object
+        self
+      : SELF_TYPE
+    #11
+    _method
+      value
+      Int
+      #12
+      _object
+        a
+      : Int
+    )
+  #16
+  _class
+    Child
+    Base
+    "good.cl"
+    (
+    #18
+    _attr
+      label
+      String
+      #18
+      _string
+        "child"
+      : String
+    #21
+    _method
+      value
+      Int
+      #22
+      _plus
+        #22
+        _object
+          a
+        : Int
+        #22
+        _int
+          1
+        : Int
+      : Int
+    #26
+    _method
+      as_base
+      Base
+      #27
+      _static_dispatch
+        #27
+        _object
+          self
+        : SELF_TYPE
+        Base
+        id
+        (
+        )
+      : SELF_TYPE
+    #31
+    _method
+      choose
+      #31
+      _formal
+        flag
+        Bool
+      Base
+      #32
+      _cond
+        #32
+        _object
+          flag
+        : Bool
+        #32
+        _object
+          self
+        : SELF_TYPE
+        #32
+        _new
+          Base
+        : Base
+      : Base
+    #36
+    _method
+      loop_test
+      Object
+      #37
+      _loop
+        #37
+        _bool
+          0
+        : Bool
+        #37
+        _assign
+          a
+          #37
+          _plus
+            #37
+            _object
+              a
+            : Int
+            #37
+            _int
+              1
+            : Int
+          : Int
+        : Int
+      : Object
+    #41
+    _method
+      shadow
+      #41
+      _formal
+        x
+        Int
+      Int
+      #42
+      _let
+        x
+        Int
+        #42
+        _plus
+          #42
+          _object
+            x
+          : Int
+          #42
+          _int
+            1
+          : Int
+        : Int
+        #42
+        _object
+          x
+        : Int
+      : Int
+    #46
+    _method
+      case_test
+      #46
+      _formal
+        x
+        Object
+      Base
+      #47
+      _typcase
+        #47
+        _object
+          x
+        : Object
+        #48
+        _branch
+          c
+          Child
+          #48
+          _object
+            c
+          : Child
+        #49
+        _branch
+          b
+          Base
+          #49
+          _object
+            b
+          : Base
+        #50
+        _branch
+          o
+          Object
+          #50
+          _new
+            Base
+          : Base
+      : Base
+    #55
+    _method
+      all_ops
+      SELF_TYPE
+      #56
+      _block
+        #57
+        _dispatch
+          #57
+          _new
+            IO
+          : IO
+          out_string
+          (
+          #57
+          _object
+            label
+          : String
+          )
+        : IO
+        #58
+        _cond
+          #58
+          _comp
+            #58
+            _isvoid
+              #58
+              _object
+                label
+              : String
+            : Bool
+          : Bool
+          #58
+          _assign
+            a
+            #58
+            _plus
+              #58
+              _neg
+                #58
+                _int
+                  1
+                : Int
+              : Int
+              #58
+              _divide
+                #58
+                _mul
+                  #58
+                  _int
+                    2
+                  : Int
+                  #58
+                  _int
+                    3
+                  : Int
+                : Int
+                #58
+                _int
+                  1
+                : Int
+              : Int
+            : Int
+          : Int
+          #58
+          _assign
+            a
+            #58
+            _int
+              0
+            : Int
+          : Int
+        : Int
+        #59
+        _object
+          self
+        : SELF_TYPE
+      : SELF_TYPE
+    )
+  #64
+  _class
+    Main
+    Object
+    "good.cl"
+    (
+    #65
+    _method
+      main
+      Object
+      #66
+      _block
+        #67
+        _dispatch
+          #67
+          _new
+            Child
+          : Child
+          value
+          (
+          )
+        : Int
+        #68
+        _dispatch
+          #68
+          _new
+            Child
+          : Child
+          as_base
+          (
+          )
+        : Base
+        #69
+        _dispatch
+          #69
+          _new
+            Child
+          : Child
+          choose
+          (
+          #69
+          _bool
+            1
+          : Bool
+          )
+        : Base
+        #70
+        _dispatch
+          #70
+          _new
+            Child
+          : Child
+          loop_test
+          (
+          )
+        : Object
+        #71
+        _dispatch
+          #71
+          _new
+            Child
+          : Child
+          shadow
+          (
+          #71
+          _int
+            4
+          : Int
+          )
+        : Int
+        #72
+        _dispatch
+          #72
+          _new
+            Child
+          : Child
+          case_test
+          (
+          #72
+          _new
+            Base
+          : Base
+          )
+        : Base
+        #73
+        _dispatch
+          #73
+          _new
+            Child
+          : Child
+          all_ops
+          (
+          )
+        : Child
+      : Child
+    )
