@@ -30,7 +30,7 @@ Para rodar o analisador semântico nos testes principais:
 
 O arquivo good.cl deve ser aceito e gerar uma AST anotada com tipos. O arquivo bad.cl deve ser rejeitado com mensagens de erro semântico.
 
-Também testei o compilador completo com:
+Também testamos o compilador completo com:
 
 ./mycoolc good.cl
 
@@ -40,7 +40,7 @@ Outros comandos usados para validação:
 
 make dotest
 
-Também comparei o comportamento com o compilador de referência:
+Também comparamos o comportamento com o compilador de referência:
 
 /var/tmp/cool/bin/coolc good.cl
 /var/tmp/cool/bin/coolc bad.cl
@@ -55,15 +55,15 @@ Primeiro, é construída uma tabela com todas as classes do programa e o grafo d
 
 Depois, são coletadas as assinaturas de atributos e métodos. Essa etapa foi separada da verificação dos corpos porque, em COOL, métodos e atributos podem ser usados antes de aparecerem textualmente no programa. Nessa fase são verificados atributos e métodos duplicados, tipos inexistentes, parâmetros formais inválidos, redefinição ilegal de atributo herdado e override inválido de métodos.
 
-Por fim, os corpos dos métodos, inicializações de atributos e demais expressões são verificados recursivamente. Para isso, usei uma SymbolTable para representar os escopos de objetos visíveis. Entram nessa tabela o self, os atributos da classe e dos ancestrais, os parâmetros dos métodos, as variáveis de let e as variáveis dos branches de case.
+Por fim, os corpos dos métodos, inicializações de atributos e demais expressões são verificados recursivamente. Para isso, usamos uma SymbolTable para representar os escopos de objetos visíveis. Entram nessa tabela o self, os atributos da classe e dos ancestrais, os parâmetros dos métodos, as variáveis de let e as variáveis dos branches de case.
 
 Cada expressão visitada recebe um tipo por meio de set_type. A expressão no_expr recebe No_type. Quando um erro de tipo é encontrado, o analisador tenta continuar a análise usando tipos seguros, como Object, para evitar parar no primeiro erro.
 
 3. Decisões de implementação
 
-A principal decisão foi dividir a análise em fases. Eu não tentei verificar tudo em uma única passada, porque várias verificações dependem de informações globais, como a lista de classes, a hierarquia de herança e as assinaturas dos métodos.
+A principal decisão foi dividir a análise em fases. Não tentamos verificar tudo em uma única passada, porque várias verificações dependem de informações globais, como a lista de classes, a hierarquia de herança e as assinaturas dos métodos.
 
-Também decidi interromper a análise dos corpos quando o grafo de herança está malformado. Isso foi feito porque a verificação de tipos depende diretamente da hierarquia de classes. Para outros erros semânticos, a implementação tenta continuar e relatar o maior número possível de erros.
+Também decidimos interromper a análise dos corpos quando o grafo de herança está malformado. Isso foi feito porque a verificação de tipos depende diretamente da hierarquia de classes. Para outros erros semânticos, a implementação tenta continuar e relatar o maior número possível de erros.
 
 O tratamento de SELF_TYPE foi feito em funções auxiliares para evitar espalhar casos especiais pelo código. As funções de conformidade e lub recebem a classe atual para interpretar SELF_TYPE corretamente.
 
@@ -121,13 +121,13 @@ O arquivo bad.cl contém testes negativos. A hierarquia dele foi mantida bem for
 
 Esses testes cobrem a maior parte das verificações implementadas, principalmente as regras de escopo, conformidade de tipos, dispatch e validação de métodos e atributos.
 
-Também fiz testes separados temporários para erros de herança que não foram colocados no bad.cl, como ciclo de herança, pai inexistente, classe duplicada e herança proibida de classe básica. Esses casos não ficaram no bad.cl porque erros graves no grafo de herança impedem a continuação segura da análise dos corpos.
+Também fizemos testes separados temporários para erros de herança que não foram colocados no bad.cl, como ciclo de herança, pai inexistente, classe duplicada e herança proibida de classe básica. Esses casos não ficaram no bad.cl porque erros graves no grafo de herança impedem a continuação segura da análise dos corpos.
 
 5. Dificuldades encontradas e soluções
 
 A maior dificuldade foi organizar a ordem das verificações. Algumas informações precisam existir antes da verificação dos corpos, principalmente métodos, atributos e a hierarquia de classes. A solução foi separar a implementação em fases: herança, assinaturas e depois expressões.
 
-Outra dificuldade foi o SELF_TYPE. Ele depende da classe atual e não pode ser tratado simplesmente como uma classe normal. Para resolver isso, criei funções auxiliares para conformidade, lub e resolução de SELF_TYPE.
+Outra dificuldade foi o SELF_TYPE. Ele depende da classe atual e não pode ser tratado simplesmente como uma classe normal. Para resolver isso, criamos funções auxiliares para conformidade, lub e resolução de SELF_TYPE.
 
 Também foi necessário pensar na recuperação de erros. Em vez de parar no primeiro erro, o analisador continua a verificação sempre que possível. Isso ajuda a mostrar vários erros de uma vez, como ocorre no bad.cl.
 
@@ -138,5 +138,3 @@ Durante a compilação, aparecem vários warnings por causa do esqueleto antigo 
 As mensagens de erro não são iguais às do coolc de referência.
 
 O arquivo bad.cl não inclui diretamente erros fatais de herança, porque eles interromperiam a análise antes dos testes de expressões. Esses erros foram testados separadamente.
-
-O suporte ao modo de depuração com -s não foi explorado em detalhes. A prioridade foi fazer a análise semântica, a recuperação de erros e a anotação da AST funcionarem corretamente.
